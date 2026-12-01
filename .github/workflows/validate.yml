@@ -28,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       # Upstream has no tags; this is the master head of 2026-10-12.
-      - uses: home-assistant/actions/hassfest@86d4564712fa02543c808e3a693dd04f9d3f8361  # zizmor: ignore[stale-action-refs]
+      - uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235  # zizmor: ignore[stale-action-refs]
 
   hacs:
     name: HACS
