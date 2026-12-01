@@ -265,6 +265,39 @@
       },
       "elevation": {
         "name": "Elevation"
+      },
+      "target_power_zone": {
+        "name": "Target power zone"
+      },
+      "next_target_power_zone": {
+        "name": "Next target power zone"
+      },
+      "target_cadence_min": {
+        "name": "Target cadence min"
+      },
+      "target_cadence_max": {
+        "name": "Target cadence max"
+      },
+      "target_resistance_min": {
+        "name": "Target resistance min"
+      },
+      "target_resistance_max": {
+        "name": "Target resistance max"
+      },
+      "next_target_cadence_min": {
+        "name": "Next target cadence min"
+      },
+      "next_target_cadence_max": {
+        "name": "Next target cadence max"
+      },
+      "next_target_resistance_min": {
+        "name": "Next target resistance min"
+      },
+      "next_target_resistance_max": {
+        "name": "Next target resistance max"
+      },
+      "target_ends_at": {
+        "name": "Target ends at"
       }
     }
   },

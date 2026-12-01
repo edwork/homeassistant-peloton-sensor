@@ -138,6 +138,36 @@
       "platform": "peloton",
       "translation_key": "meditation_count"
     },
+    "sensor.test_on_peloton_next_target_cadence_max": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_next_target_cadence_max",
+      "platform": "peloton",
+      "translation_key": "next_target_cadence_max"
+    },
+    "sensor.test_on_peloton_next_target_cadence_min": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_next_target_cadence_min",
+      "platform": "peloton",
+      "translation_key": "next_target_cadence_min"
+    },
+    "sensor.test_on_peloton_next_target_power_zone": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_next_target_power_zone",
+      "platform": "peloton",
+      "translation_key": "next_target_power_zone"
+    },
+    "sensor.test_on_peloton_next_target_resistance_max": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_next_target_resistance_max",
+      "platform": "peloton",
+      "translation_key": "next_target_resistance_max"
+    },
+    "sensor.test_on_peloton_next_target_resistance_min": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_next_target_resistance_min",
+      "platform": "peloton",
+      "translation_key": "next_target_resistance_min"
+    },
     "sensor.test_on_peloton_output_average": {
       "device_id": "device-1",
       "display_precision": 0,
@@ -293,6 +323,42 @@
       "entity_id": "sensor.test_on_peloton_stroke_rate_max",
       "platform": "peloton",
       "translation_key": "stroke_rate_max"
+    },
+    "sensor.test_on_peloton_target_cadence_max": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_target_cadence_max",
+      "platform": "peloton",
+      "translation_key": "target_cadence_max"
+    },
+    "sensor.test_on_peloton_target_cadence_min": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_target_cadence_min",
+      "platform": "peloton",
+      "translation_key": "target_cadence_min"
+    },
+    "sensor.test_on_peloton_target_ends_at": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_target_ends_at",
+      "platform": "peloton",
+      "translation_key": "target_ends_at"
+    },
+    "sensor.test_on_peloton_target_power_zone": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_target_power_zone",
+      "platform": "peloton",
+      "translation_key": "target_power_zone"
+    },
+    "sensor.test_on_peloton_target_resistance_max": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_target_resistance_max",
+      "platform": "peloton",
+      "translation_key": "target_resistance_max"
+    },
+    "sensor.test_on_peloton_target_resistance_min": {
+      "device_id": "device-1",
+      "entity_id": "sensor.test_on_peloton_target_resistance_min",
+      "platform": "peloton",
+      "translation_key": "target_resistance_min"
     },
     "sensor.test_on_peloton_total_calories": {
       "device_id": "device-1",
@@ -505,6 +571,45 @@
       },
       "state": "unavailable"
     },
+    "sensor.test_on_peloton_next_target_cadence_max": {
+      "attributes": {
+        "friendly_name": "Test on Peloton Next target cadence max",
+        "state_class": "measurement",
+        "unit_of_measurement": "rpm"
+      },
+      "state": "unavailable"
+    },
+    "sensor.test_on_peloton_next_target_cadence_min": {
+      "attributes": {
+        "friendly_name": "Test on Peloton Next target cadence min",
+        "state_class": "measurement",
+        "unit_of_measurement": "rpm"
+      },
+      "state": "unavailable"
+    },
+    "sensor.test_on_peloton_next_target_power_zone": {
+      "attributes": {
+        "friendly_name": "Test on Peloton Next target power zone",
+        "state_class": "measurement"
+      },
+      "state": "unavailable"
+    },
+    "sensor.test_on_peloton_next_target_resistance_max": {
+      "attributes": {
+        "friendly_name": "Test on Peloton Next target resistance max",
+        "state_class": "measurement",
+        "unit_of_measurement": "%"
+      },
+      "state": "unavailable"
+    },
+    "sensor.test_on_peloton_next_target_resistance_min": {
+      "attributes": {
+        "friendly_name": "Test on Peloton Next target resistance min",
+        "state_class": "measurement",
+        "unit_of_measurement": "%"
+      },
+      "state": "unavailable"
+    },
     "sensor.test_on_peloton_output_average": {
       "attributes": {
         "device_class": "power",
@@ -698,6 +803,52 @@
         "friendly_name": "Test on Peloton Stroke rate max",
         "state_class": "measurement",
         "unit_of_measurement": "spm"
+      },
+      "state": "unavailable"
+    },
+    "sensor.test_on_peloton_target_cadence_max": {
+      "attributes": {
+        "friendly_name": "Test on Peloton Target cadence max",
+        "state_class": "measurement",
+        "unit_of_measurement": "rpm"
+      },
+      "state": "unavailable"
+    },
+    "sensor.test_on_peloton_target_cadence_min": {
+      "attributes": {
+        "friendly_name": "Test on Peloton Target cadence min",
+        "state_class": "measurement",
+        "unit_of_measurement": "rpm"
+      },
+      "state": "unavailable"
+    },
+    "sensor.test_on_peloton_target_ends_at": {
+      "attributes": {
+        "device_class": "timestamp",
+        "friendly_name": "Test on Peloton Target ends at"
+      },
+      "state": "unavailable"
+    },
+    "sensor.test_on_peloton_target_power_zone": {
+      "attributes": {
+        "friendly_name": "Test on Peloton Target power zone",
+        "state_class": "measurement"
+      },
+      "state": "unavailable"
+    },
+    "sensor.test_on_peloton_target_resistance_max": {
+      "attributes": {
+        "friendly_name": "Test on Peloton Target resistance max",
+        "state_class": "measurement",
+        "unit_of_measurement": "%"
+      },
+      "state": "unavailable"
+    },
+    "sensor.test_on_peloton_target_resistance_min": {
+      "attributes": {
+        "friendly_name": "Test on Peloton Target resistance min",
+        "state_class": "measurement",
+        "unit_of_measurement": "%"
       },
       "state": "unavailable"
     },

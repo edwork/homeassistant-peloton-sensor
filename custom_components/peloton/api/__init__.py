@@ -14,6 +14,7 @@ from .exceptions import (
     PelotonRateLimitError,
 )
 from .models import (
+    ClassTarget,
     Metric,
     PelotonUser,
     PerformanceGraph,
@@ -24,6 +25,7 @@ from .models import (
 )
 
 __all__ = [
+    "ClassTarget",
     "Metric",
     "PelotonAuthError",
     "PelotonClient",

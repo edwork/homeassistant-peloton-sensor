@@ -156,6 +156,30 @@ Distance and speed come in the workout's display unit (`mi` or `km`, `m`
 for the rower, `mph` or `kph`). The rower also sends `caesar_metrics` and
 `splits_metrics`, which the integration does not use.
 
+### Class plan
+
+Cycling classes with targets carry their plan in the performance graph:
+
+- `target_metrics_performance_data.target_metrics`: one entry per block,
+  with `offsets` (`start` and `end`, seconds into the class video, `end`
+  included), `segment_type` and `metrics`, a list of `name`, `lower` and
+  `upper`. Power Zone classes have `segment_type` `power_zone` and a
+  `power_zone` metric (1 to 7, `lower` equal to `upper`). Other cycling
+  classes have `segment_type` `cycling` with `cadence` (rpm) and `resistance`
+  (%) ranges. Blocks can have gaps between them, and workouts without a
+  class have no blocks.
+- `seconds_since_pedaling_start`: the pedaling time of each sample. Its last
+  value is the time pedaled so far. It stops while the workout is paused, in
+  the Peloton app as well as on the bike, although the app never sets
+  `is_paused`. It is empty before pedaling starts, and it trails real time by
+  a few seconds because Peloton receives the data in batches.
+
+The class video starts with an intro: `ride.pedaling_start_offset` (60
+seconds in the classes seen so far) is where pedaling starts, so the
+position in the plan is `pedaling_start_offset` plus the pedaling time. The
+same plan is in `GET /api/ride/{ride_id}/details` (`target_metrics_data`),
+which the integration does not need.
+
 ### Other endpoints
 
 These are known but not used by the integration:

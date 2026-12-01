@@ -55,6 +55,8 @@ class PelotonData:
     timezone: tzinfo
     # True while the latest workout is in progress and not abandoned.
     active: bool
+    # When performance_graph was fetched, to place its pedaling time.
+    graph_fetched_at: datetime | None = None
 
 
 def workout_active(workout: Workout | None, now: datetime, max_minutes: float) -> bool:
@@ -241,6 +243,7 @@ class PelotonCoordinator(DataUpdateCoordinator[PelotonData]):
 
         workout = previous.workout if previous else None
         graph = previous.performance_graph if previous else None
+        graph_fetched_at = previous.graph_fetched_at if previous else None
         # Compare with the list row of the previous successful poll, not with
         # the cached detail: the two are separate reads and can disagree, for
         # example when a workout ends between them.
@@ -251,7 +254,7 @@ class PelotonCoordinator(DataUpdateCoordinator[PelotonData]):
         )
         changed = row != self._last_row
         if latest is None or latest.id is None:
-            workout, graph = None, None
+            workout, graph, graph_fetched_at = None, None, None
         elif (
             changed
             or graph is None
@@ -262,6 +265,7 @@ class PelotonCoordinator(DataUpdateCoordinator[PelotonData]):
             graph = await self.client.async_get_performance_graph(
                 latest.id, every_n=PERFORMANCE_GRAPH_EVERY_N
             )
+            graph_fetched_at = dt_util.utcnow()
 
         # Workout counts change when a workout starts or ends.
         if (
@@ -285,4 +289,5 @@ class PelotonCoordinator(DataUpdateCoordinator[PelotonData]):
                 workout.timezone if workout else None
             ),
             active=workout_active(workout, now, self._max_workout_minutes),
+            graph_fetched_at=graph_fetched_at,
         )

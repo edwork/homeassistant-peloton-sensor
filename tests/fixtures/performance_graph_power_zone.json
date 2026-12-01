@@ -1,0 +1,168 @@
+{
+  "duration": 1800,
+  "seconds_since_pedaling_start": [
+    0,
+    50,
+    100,
+    150,
+    200
+  ],
+  "target_metrics_performance_data": {
+    "target_metrics": [
+      {
+        "offsets": {
+          "start": 60,
+          "end": 308
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 1,
+            "upper": 1
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 519,
+          "end": 591
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 1,
+            "upper": 1
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 592,
+          "end": 681
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 2,
+            "upper": 2
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 682,
+          "end": 771
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 3,
+            "upper": 3
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 772,
+          "end": 795
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 1,
+            "upper": 1
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 796,
+          "end": 1017
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 2,
+            "upper": 2
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1018,
+          "end": 1250
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 3,
+            "upper": 3
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1251,
+          "end": 1407
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 2,
+            "upper": 2
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1408,
+          "end": 1619
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 3,
+            "upper": 3
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1620,
+          "end": 1795
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 2,
+            "upper": 2
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1796,
+          "end": 1859
+        },
+        "segment_type": "power_zone",
+        "metrics": [
+          {
+            "name": "power_zone",
+            "lower": 1,
+            "upper": 1
+          }
+        ]
+      }
+    ]
+  }
+}

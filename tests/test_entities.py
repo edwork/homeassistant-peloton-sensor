@@ -89,6 +89,17 @@ EXPECTED_ENTITIES = {
     "incline:_max": "sensor.test_on_peloton_incline_max",
     "incline:_current": "sensor.test_on_peloton_incline_current",
     "elevation": "sensor.test_on_peloton_elevation",
+    "target_power_zone": "sensor.test_on_peloton_target_power_zone",
+    "next_target_power_zone": "sensor.test_on_peloton_next_target_power_zone",
+    "target_cadence_min": "sensor.test_on_peloton_target_cadence_min",
+    "target_cadence_max": "sensor.test_on_peloton_target_cadence_max",
+    "target_resistance_min": "sensor.test_on_peloton_target_resistance_min",
+    "target_resistance_max": "sensor.test_on_peloton_target_resistance_max",
+    "next_target_cadence_min": "sensor.test_on_peloton_next_target_cadence_min",
+    "next_target_cadence_max": "sensor.test_on_peloton_next_target_cadence_max",
+    "next_target_resistance_min": "sensor.test_on_peloton_next_target_resistance_min",
+    "next_target_resistance_max": "sensor.test_on_peloton_next_target_resistance_max",
+    "target_ends_at": "sensor.test_on_peloton_target_ends_at",
 }
 
 # Rower and tread sensors (#105), added in version 3 of the config entry.
@@ -107,10 +118,13 @@ LEGACY_SUFFIXES = (
     - MODALITY_SUFFIXES
 )
 
-# Workout count, rower and tread sensors are registered but disabled by default.
-DISABLED_BY_DEFAULT = {
-    key for key in EXPECTED_ENTITIES if key.endswith("_count")
-} | MODALITY_SUFFIXES
+# Workout count, rower, tread and class target sensors are registered but
+# disabled by default.
+DISABLED_BY_DEFAULT = (
+    {key for key in EXPECTED_ENTITIES if key.endswith("_count")}
+    | MODALITY_SUFFIXES
+    | {key for key in EXPECTED_ENTITIES if "target_" in key}
+)
 
 BINARY_SENSOR_ATTRIBUTES = (
     "workout_type",
