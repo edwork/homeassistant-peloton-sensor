@@ -97,6 +97,8 @@ class Ride:
     # Class length in seconds.
     duration: int | None
     instructor_name: str | None
+    # Seconds into the class video at which pedaling starts (after the intro).
+    pedaling_start_offset: int | None = None
 
     @property
     def is_class(self) -> bool:
@@ -124,6 +126,7 @@ class Ride:
             image_url=_str(data.get("image_url")),
             duration=_int(data.get("duration")),
             instructor_name=instructor_name,
+            pedaling_start_offset=_int(data.get("pedaling_start_offset")),
         )
 
 
@@ -243,6 +246,63 @@ def _summaries(raw: Any) -> dict[str, Summary]:
 
 
 @dataclass(frozen=True, slots=True)
+class ClassTarget:
+    """One block of a class plan: the targets between two class offsets.
+
+    ``start`` and ``end`` are seconds into the class video (``end`` included),
+    on the same scale as ``Ride.pedaling_start_offset``. Power Zone classes
+    set ``power_zone`` (1 to 7); other cycling classes set the cadence (rpm)
+    and resistance (%) ranges.
+    """
+
+    start: int
+    end: int
+    power_zone: int | None = None
+    cadence_min: int | None = None
+    cadence_max: int | None = None
+    resistance_min: int | None = None
+    resistance_max: int | None = None
+
+
+def _last_int(raw: Any) -> int | None:
+    """Return the last number in a list, skipping missing samples."""
+    for value in reversed(_list(raw)):
+        if (number := _int(value)) is not None:
+            return number
+    return None
+
+
+def _class_targets(raw: Any) -> tuple[ClassTarget, ...]:
+    targets: list[ClassTarget] = []
+    for entry in _list(_map(raw).get("target_metrics")):
+        entry = _map(entry)
+        offsets = _map(entry.get("offsets"))
+        start, end = _int(offsets.get("start")), _int(offsets.get("end"))
+        if start is None or end is None or end < start:
+            continue
+        ranges: dict[str, tuple[int | None, int | None]] = {}
+        for metric in _list(entry.get("metrics")):
+            metric = _map(metric)
+            if (name := _str(metric.get("name"))) is not None:
+                ranges[name] = (_int(metric.get("lower")), _int(metric.get("upper")))
+        zone = ranges.get("power_zone", (None, None))[0]
+        cadence = ranges.get("cadence", (None, None))
+        resistance = ranges.get("resistance", (None, None))
+        targets.append(
+            ClassTarget(
+                start=start,
+                end=end,
+                power_zone=zone if zone is not None and 1 <= zone <= 7 else None,
+                cadence_min=cadence[0],
+                cadence_max=cadence[1],
+                resistance_min=resistance[0],
+                resistance_max=resistance[1],
+            )
+        )
+    return tuple(sorted(targets, key=lambda target: target.start))
+
+
+@dataclass(frozen=True, slots=True)
 class PerformanceGraph:
     """Totals and sampled metrics for one workout.
 
@@ -256,6 +316,11 @@ class PerformanceGraph:
     summaries: dict[str, Summary] = field(default_factory=dict)
     average_summaries: dict[str, Summary] = field(default_factory=dict)
     metrics: dict[str, Metric] = field(default_factory=dict)
+    # The class plan, in class order; empty for workouts without targets.
+    targets: tuple[ClassTarget, ...] = ()
+    # Latest seconds_since_pedaling_start sample: pedaling time so far, which
+    # stops while the workout is paused. None before pedaling starts.
+    pedaling_seconds: int | None = None
 
     @classmethod
     def from_api(cls, data: Any) -> Self:
@@ -278,4 +343,6 @@ class PerformanceGraph:
             summaries=_summaries(data.get("summaries")),
             average_summaries=_summaries(data.get("average_summaries")),
             metrics=metrics,
+            targets=_class_targets(data.get("target_metrics_performance_data")),
+            pedaling_seconds=_last_int(data.get("seconds_since_pedaling_start")),
         )

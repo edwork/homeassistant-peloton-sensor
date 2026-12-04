@@ -136,6 +136,17 @@ in Home Assistant do that (see the
 | Pace average, best, current | min/mi or min/km | Tread pace, in decimal minutes. Best is the fastest pace. Disabled by default. |
 | Incline average, max, current | % | Tread incline. Disabled by default. |
 | Elevation | ft or m | Elevation gain of the latest tread workout. Disabled by default. |
+| Target power zone | | Power zone (1 to 7) the class asks for right now, in a Power Zone class. Unknown outside class targets. Disabled by default, like all class target sensors. |
+| Next target power zone | | Power zone that applies when Target ends at is reached. Unknown when the class has no target after the current one. |
+| Target cadence min | rpm | Low end of the cadence the class asks for right now, in cycling classes with targets. |
+| Target cadence max | rpm | High end of that cadence. |
+| Target resistance min | % | Low end of the resistance the class asks for right now. |
+| Target resistance max | % | High end of that resistance. |
+| Next target cadence min | rpm | Low end of the cadence that applies when Target ends at is reached. |
+| Next target cadence max | rpm | High end of that cadence. |
+| Next target resistance min | % | Low end of the resistance that applies when Target ends at is reached. |
+| Next target resistance max | % | High end of that resistance. |
+| Target ends at | | When the current target ends or, between targets, when the next one starts. Unknown before pedaling starts and while the workout is paused. |
 
 Behaviour:
 
@@ -166,6 +177,30 @@ Behaviour:
   need in the device page. The workout count sensors are diagnostic entities,
   also disabled by default. They and Total workouts update when a workout starts or
   ends and once an hour.
+
+### Class targets
+
+Many cycling classes have a plan: Power Zone classes ask for a power zone (1
+to 7) for each block, and other classes for a cadence and resistance range.
+The target sensors show the block the class is in right now, during a workout
+in progress. Between blocks, between workouts and for classes without a plan,
+such as Just Ride, they are unknown.
+
+- The plan comes from the performance graph the integration already fetches
+  during a workout, so the sensors add no requests.
+- The position in the class is the pedaling time Peloton has recorded. It
+  stops while the workout is paused, in the Peloton app as well as on the
+  bike, so the targets follow pauses. Peloton receives the pedaling time in
+  batches, so the sensors can trail the class by up to about 15 seconds.
+- The class target sensors are disabled by default. Enable the ones you use
+  in the device page.
+- The next target sensors show what applies when Target ends at is reached,
+  so a display can switch on time instead of waiting for the next poll. They
+  are unknown when an untargeted stretch, such as spin-ups, follows the
+  current block. Between blocks they show the block that comes next.
+- Target ends at moves when you pause. It only changes when the new time is
+  more than 10 seconds from the one shown, so it does not change on every poll.
+- Power zones are numbers only. Turning them into watts needs your FTP.
 
 ### Workout binary sensor attributes
 

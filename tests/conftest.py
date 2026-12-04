@@ -110,6 +110,12 @@ def workout_json() -> dict[str, Any]:
 
 
 @pytest.fixture
+def performance_graph_json() -> dict[str, Any]:
+    """Return the performance graph response (no class plan by default)."""
+    return load_fixture("performance_graph.json")
+
+
+@pytest.fixture
 def token_json() -> dict[str, Any]:
     """Return the token endpoint response (a login, with a refresh token)."""
     return token_response(now=time.time())
@@ -135,6 +141,7 @@ def mock_api(
     settings_json: dict[str, Any],
     workouts_json: dict[str, Any],
     workout_json: dict[str, Any],
+    performance_graph_json: dict[str, Any],
 ) -> AiohttpClientMocker:
     """Answer every Peloton endpoint the integration uses."""
     aioclient_mock.post(TOKEN_URL, json=token_json, headers=JSON_HEADERS)
@@ -156,7 +163,7 @@ def mock_api(
     )
     aioclient_mock.get(
         f"{API_BASE}/api/workout/{WORKOUT_ID}/performance_graph",
-        json=load_fixture("performance_graph.json"),
+        json=performance_graph_json,
         headers=JSON_HEADERS,
     )
     aioclient_mock.get(

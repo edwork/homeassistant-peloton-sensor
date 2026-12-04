@@ -1,0 +1,698 @@
+{
+  "duration": 1800,
+  "seconds_since_pedaling_start": [
+    0,
+    50,
+    100,
+    150,
+    200
+  ],
+  "target_metrics_performance_data": {
+    "target_metrics": [
+      {
+        "offsets": {
+          "start": 60,
+          "end": 75
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 80,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 76,
+          "end": 132
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 80,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 133,
+          "end": 184
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 26,
+            "upper": 37
+          },
+          {
+            "name": "cadence",
+            "lower": 80,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 185,
+          "end": 224
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 27,
+            "upper": 39
+          },
+          {
+            "name": "cadence",
+            "lower": 80,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 225,
+          "end": 282
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 30,
+            "upper": 40
+          },
+          {
+            "name": "cadence",
+            "lower": 80,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 283,
+          "end": 310
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 30,
+            "upper": 40
+          },
+          {
+            "name": "cadence",
+            "lower": 100,
+            "upper": 110
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 311,
+          "end": 339
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 32,
+            "upper": 43
+          },
+          {
+            "name": "cadence",
+            "lower": 50,
+            "upper": 60
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 340,
+          "end": 371
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 32,
+            "upper": 43
+          },
+          {
+            "name": "cadence",
+            "lower": 100,
+            "upper": 110
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 372,
+          "end": 403
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 34,
+            "upper": 46
+          },
+          {
+            "name": "cadence",
+            "lower": 50,
+            "upper": 60
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 404,
+          "end": 435
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 34,
+            "upper": 46
+          },
+          {
+            "name": "cadence",
+            "lower": 100,
+            "upper": 110
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 436,
+          "end": 518
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 20,
+            "upper": 30
+          },
+          {
+            "name": "cadence",
+            "lower": 50,
+            "upper": 60
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 519,
+          "end": 524
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 20,
+            "upper": 30
+          },
+          {
+            "name": "cadence",
+            "lower": 85,
+            "upper": 90
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 525,
+          "end": 557
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 35,
+            "upper": 45
+          },
+          {
+            "name": "cadence",
+            "lower": 85,
+            "upper": 90
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 558,
+          "end": 583
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 36,
+            "upper": 47
+          },
+          {
+            "name": "cadence",
+            "lower": 85,
+            "upper": 90
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 584,
+          "end": 676
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 37,
+            "upper": 49
+          },
+          {
+            "name": "cadence",
+            "lower": 85,
+            "upper": 90
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 677,
+          "end": 705
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 38,
+            "upper": 51
+          },
+          {
+            "name": "cadence",
+            "lower": 85,
+            "upper": 90
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 706,
+          "end": 798
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 35,
+            "upper": 45
+          },
+          {
+            "name": "cadence",
+            "lower": 85,
+            "upper": 90
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 799,
+          "end": 1046
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 40,
+            "upper": 50
+          },
+          {
+            "name": "cadence",
+            "lower": 60,
+            "upper": 70
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1047,
+          "end": 1051
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 60,
+            "upper": 70
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1052,
+          "end": 1138
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 90,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1139,
+          "end": 1147
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 110,
+            "upper": 120
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1148,
+          "end": 1166
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 90,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1167,
+          "end": 1185
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 110,
+            "upper": 120
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1186,
+          "end": 1223
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 90,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1224,
+          "end": 1233
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 110,
+            "upper": 120
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1234,
+          "end": 1252
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 90,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1253,
+          "end": 1272
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 110,
+            "upper": 120
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1273,
+          "end": 1327
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 20,
+            "upper": 30
+          },
+          {
+            "name": "cadence",
+            "lower": 90,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1328,
+          "end": 1569
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 40,
+            "upper": 50
+          },
+          {
+            "name": "cadence",
+            "lower": 60,
+            "upper": 70
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1570,
+          "end": 1623
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 90,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1624,
+          "end": 1642
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 110,
+            "upper": 120
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1643,
+          "end": 1663
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 90,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1664,
+          "end": 1682
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 110,
+            "upper": 120
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1683,
+          "end": 1722
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 90,
+            "upper": 100
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1723,
+          "end": 1771
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 110,
+            "upper": 120
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start": 1772,
+          "end": 1860
+        },
+        "segment_type": "cycling",
+        "metrics": [
+          {
+            "name": "resistance",
+            "lower": 25,
+            "upper": 35
+          },
+          {
+            "name": "cadence",
+            "lower": 90,
+            "upper": 100
+          }
+        ]
+      }
+    ]
+  }
+}

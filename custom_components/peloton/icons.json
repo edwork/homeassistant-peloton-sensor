@@ -164,6 +164,39 @@
       },
       "elevation": {
         "default": "mdi:elevation-rise"
+      },
+      "target_power_zone": {
+        "default": "mdi:speedometer"
+      },
+      "next_target_power_zone": {
+        "default": "mdi:speedometer-medium"
+      },
+      "target_cadence_min": {
+        "default": "mdi:rotate-right"
+      },
+      "target_cadence_max": {
+        "default": "mdi:rotate-right"
+      },
+      "target_resistance_min": {
+        "default": "mdi:knob"
+      },
+      "target_resistance_max": {
+        "default": "mdi:knob"
+      },
+      "next_target_cadence_min": {
+        "default": "mdi:rotate-right"
+      },
+      "next_target_cadence_max": {
+        "default": "mdi:rotate-right"
+      },
+      "next_target_resistance_min": {
+        "default": "mdi:knob"
+      },
+      "next_target_resistance_max": {
+        "default": "mdi:knob"
+      },
+      "target_ends_at": {
+        "default": "mdi:timer-outline"
       }
     }
   }

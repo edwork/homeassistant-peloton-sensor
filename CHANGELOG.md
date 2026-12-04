@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### New features
+
+- Class target sensors, disabled by default: Target power zone and Next
+  target power zone for Power Zone classes, Target cadence min and max and
+  Target resistance min and max (and their next values) for other cycling
+  classes with targets, and Target ends at. They come from the class plan in
+  the performance graph the integration already fetches, so they add no
+  requests. Pauses are followed, in the Peloton app too. See the README
+  section "Class targets".
+
 ### Fixes
 
 - When Peloton rate limits the first request at startup, Home Assistant

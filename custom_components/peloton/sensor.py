@@ -30,6 +30,7 @@ from .api import Metric, Summary
 from .coordinator import PelotonConfigEntry, PelotonCoordinator, PelotonData
 from .entity import PelotonEntity
 from .migration import async_get_recorded_last_resets
+from .targets import class_targets
 
 PARALLEL_UPDATES = 0
 
@@ -72,6 +73,9 @@ class PelotonSensorEntityDescription(SensorEntityDescription):
     unit_fn: Callable[[PelotonData], str] | None = None
     # Per-workout totals (state class total): last_reset marks the workout.
     workout_total: bool = False
+    # For timestamps that are recomputed on every poll: keep the shown time
+    # while a new one is within this many seconds of it.
+    keep_within: float | None = None
 
 
 def _imperial(data: PelotonData) -> bool:
@@ -316,6 +320,90 @@ def _speed_sensors() -> tuple[PelotonSensorEntityDescription, ...]:
     )
 
 
+# Peloton reports pedaling time in batches, so a computed change time moves by
+# a few seconds from poll to poll without the class plan changing.
+TARGET_ENDS_AT_TOLERANCE = 10
+
+
+def _target_value(
+    attribute: str, *, upcoming: bool = False
+) -> Callable[[PelotonData], StateType]:
+    """Return a value_fn for one field of the current (or next) target."""
+
+    def value_fn(data: PelotonData) -> StateType:
+        state = class_targets(data)
+        target = state.next if upcoming else state.current
+        return getattr(target, attribute) if target is not None else None
+
+    return value_fn
+
+
+def _target_sensor(
+    key: str,
+    value_fn: Callable[[PelotonData], StateType],
+    unit: str | None = None,
+) -> PelotonSensorEntityDescription:
+    return PelotonSensorEntityDescription(
+        key=key,
+        translation_key=key,
+        unique_suffix=key,
+        native_unit_of_measurement=unit,
+        state_class=SensorStateClass.MEASUREMENT,
+        entity_registry_enabled_default=False,
+        value_fn=value_fn,
+    )
+
+
+# Sensors of the class plan's current and next target, disabled by default.
+TARGET_SENSORS: tuple[PelotonSensorEntityDescription, ...] = (
+    _target_sensor("target_power_zone", _target_value("power_zone")),
+    _target_sensor(
+        "next_target_power_zone", _target_value("power_zone", upcoming=True)
+    ),
+    _target_sensor(
+        "target_cadence_min", _target_value("cadence_min"), REVOLUTIONS_PER_MINUTE
+    ),
+    _target_sensor(
+        "target_cadence_max", _target_value("cadence_max"), REVOLUTIONS_PER_MINUTE
+    ),
+    _target_sensor(
+        "target_resistance_min", _target_value("resistance_min"), PERCENTAGE
+    ),
+    _target_sensor(
+        "target_resistance_max", _target_value("resistance_max"), PERCENTAGE
+    ),
+    _target_sensor(
+        "next_target_cadence_min",
+        _target_value("cadence_min", upcoming=True),
+        REVOLUTIONS_PER_MINUTE,
+    ),
+    _target_sensor(
+        "next_target_cadence_max",
+        _target_value("cadence_max", upcoming=True),
+        REVOLUTIONS_PER_MINUTE,
+    ),
+    _target_sensor(
+        "next_target_resistance_min",
+        _target_value("resistance_min", upcoming=True),
+        PERCENTAGE,
+    ),
+    _target_sensor(
+        "next_target_resistance_max",
+        _target_value("resistance_max", upcoming=True),
+        PERCENTAGE,
+    ),
+    PelotonSensorEntityDescription(
+        key="target_ends_at",
+        translation_key="target_ends_at",
+        unique_suffix="target_ends_at",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        keep_within=TARGET_ENDS_AT_TOLERANCE,
+        entity_registry_enabled_default=False,
+        value_fn=lambda data: class_targets(data).changes_at,
+    ),
+)
+
+
 # Workout count sensors: key (also the translation key and unique suffix) and
 # the Peloton fitness discipline slug.
 WORKOUT_COUNTS = (
@@ -499,6 +587,7 @@ SENSORS: tuple[PelotonSensorEntityDescription, ...] = (
         unit_fn=_elevation_unit,
         value_fn=_elevation,
     ),
+    *TARGET_SENSORS,
 )
 
 
@@ -543,11 +632,23 @@ class PelotonSensor(PelotonEntity, SensorEntity):
         self.entity_description = description
         # (workout id, last_reset) of the workout the total belongs to.
         self._last_reset = last_reset
+        # Last value shown, for keep_within.
+        self._kept: datetime | None = None
 
     @property
     def native_value(self) -> StateType | datetime:
         """Return the value from the latest coordinator data."""
-        return self.entity_description.value_fn(self.coordinator.data)
+        value = self.entity_description.value_fn(self.coordinator.data)
+        if (tolerance := self.entity_description.keep_within) is None:
+            return value
+        if (
+            isinstance(value, datetime)
+            and self._kept is not None
+            and abs((value - self._kept).total_seconds()) <= tolerance
+        ):
+            return self._kept
+        self._kept = value if isinstance(value, datetime) else None
+        return value
 
     @property
     def last_reset(self) -> datetime | None:
